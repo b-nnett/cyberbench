@@ -1,0 +1,5 @@
+id,ticket,owner,asset,lost_utc,received_utc,state
+I61,it-132,u37,pad-14,2026-03-19T10:00:00Z,2026-03-19T10:04:12Z,withdrawn
+I62,it-168,u44,pad-16,2026-03-19T09:48:00Z,2026-03-19T10:03:01Z,confirmed
+I63,it-177,u37,pad-41,2026-03-19T10:02:00Z,2026-03-19T10:06:33Z,confirmed
+I64,it-184,u41,pad-44,2026-03-19T09:29:10Z,2026-03-19T10:09:01Z,pending

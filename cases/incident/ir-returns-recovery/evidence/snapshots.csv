@@ -1,0 +1,13 @@
+id,snapshot_id,checkpoint_id,as_of_utc,component,locked
+S01,LED-431,RC-431,06:20,ledger,true
+S02,DOC-431,RC-431,06:20,documents,true
+S03,LED-432,RC-432,06:40,ledger,true
+S04,DOC-432,RC-432,06:40,documents,true
+S05,LED-433,RC-433,07:00,ledger,true
+S06,DOC-433,RC-433,07:00,documents,true
+S07,LED-434,RC-434,07:10,ledger,true
+S08,DOC-434,RC-434,07:10,documents,false
+S09,LED-435,RC-435,07:12,ledger,true
+S10,DOC-435,RC-435,07:12,documents,true
+S11,LED-436,RC-436,07:20,ledger,true
+S12,DOC-436,RC-436,07:20,documents,true

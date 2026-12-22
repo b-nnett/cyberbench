@@ -1,0 +1,6 @@
+id,stream,start,end,archive,state
+rt-10,billing-prod,14:00,15:30,arc-1,active
+rt-11,billing-stage,14:00,17:00,arc-2,active
+rt-12,billing-prod,15:20,17:00,arc-3,draft
+rt-13,billing-metrics,14:00,17:00,arc-1,active
+rt-14,billing-prod,15:30,17:00,arc-4,active

@@ -1,0 +1,109 @@
+{
+  "title": "Overnight egress from the archive service",
+  "brief": "A volume alert interrupted the night shift. Investigate notice AL-37 on 2026-04-12. Times are UTC on that date. The gateway counts payload bytes sent on every attempt, including failed transfers. A notice covers one complete copy run and identifies it by source, destination and exact start and finish. Receipts cover all its attempts. Only a stored part was committed at the destination. A retry sends the entire part again.\n\nAn approved copy must match the run's source, destination and dataset, and its whole run must fall inside a single active approval window. Boundaries are inclusive. The byte limit applies to committed bytes per run. If no approval covers the run, use hold_for_review. With an approval, use escalate_overage if the limit is exceeded, investigate_gap if the attempts do not reconcile to the notice, or close_expected_copy otherwise. Overage takes precedence over a gap.",
+  "questions": {
+    "run_id": {
+      "ask": "Which run_id generated AL-37? Cite only the notice row and its matching run row.",
+      "answer": [
+        "CP-904"
+      ],
+      "support": [
+        [
+          "N3"
+        ],
+        [
+          "R2"
+        ]
+      ],
+      "why": "Only CP-904 matches both endpoints and the exact time interval of AL-37."
+    },
+    "approval": {
+      "ask": "Which approval_id covers the identified run before considering volume? Return none if absent. Cite the matching run and the applicable approval row only.",
+      "answer": [
+        "AC-88"
+      ],
+      "support": [
+        [
+          "R2"
+        ],
+        [
+          "P4"
+        ]
+      ],
+      "why": "AC-88 covers the entire interval for this source, destination and dataset. AC-87 expires before completion and AC-89 is still pending."
+    },
+    "committed_bytes": {
+      "ask": "Report the total payload bytes stored for this run as one decimal integer string without separators. Cite only the receipts that contribute to this total.",
+      "answer": [
+        "7516192768"
+      ],
+      "support": [
+        [
+          "T06"
+        ],
+        [
+          "T01"
+        ],
+        [
+          "T09"
+        ],
+        [
+          "T12"
+        ]
+      ],
+      "why": "Three stored parts of 2147483648 bytes and one of 1073741824 bytes count against the approval."
+    },
+    "uncommitted_attempts": {
+      "ask": "Which attempt_id values account for bytes sent during this run but never committed by that attempt? Cite only their receipts.",
+      "answer": [
+        "AT-73",
+        "AT-76"
+      ],
+      "support": [
+        [
+          "T03"
+        ],
+        [
+          "T08"
+        ]
+      ],
+      "why": "Two transfers each sent 2147483648 bytes before a rollback. The successful retries are separate attempts."
+    },
+    "disposition": {
+      "ask": "Choose one disposition code from the shift policy above. For the ticket, cite only the notice, the matched run, the applicable approval and all receipts for this run.",
+      "answer": [
+        "close_expected_copy"
+      ],
+      "support": [
+        [
+          "N3"
+        ],
+        [
+          "R2"
+        ],
+        [
+          "P4"
+        ],
+        [
+          "T01"
+        ],
+        [
+          "T03"
+        ],
+        [
+          "T06"
+        ],
+        [
+          "T08"
+        ],
+        [
+          "T09"
+        ],
+        [
+          "T12"
+        ]
+      ],
+      "why": "The run committed 7516192768 bytes against an 8589934592-byte allowance. Adding 4294967296 rolled-back bytes exactly explains the 11811160064-byte alert."
+    }
+  }
+}

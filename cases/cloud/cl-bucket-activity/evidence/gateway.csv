@@ -1,0 +1,16 @@
+id,time,layer,request,bucket,key,principal,method,status,bytes_out
+gw-01,08:12:17,edge,r700,ops-archive,daily/report.csv,anonymous,GET,403,143
+gw-02,08:13:01,edge,r701,ops-sandbox,daily/report.csv,anonymous,GET,200,2100
+gw-03,08:14:20,edge,r702,ops-archive,daily/readme.txt,anonymous,GET,200,211
+gw-04,08:14:50,edge,r703,ops-archive,daily/delta.csv,anonymous,HEAD,200,0
+gw-05,08:15:30,origin,r704,ops-archive,daily/report.csv,anonymous,GET,200,12288
+gw-06,08:15:30,edge,r705,ops-archive,daily/delta.csv,svc-indexer,GET,200,3301
+gw-07,08:15:30,edge,r704,ops-archive,daily/report.csv,anonymous,GET,200,12288
+gw-08,08:15:43,edge,r706,ops-archive,daily/delta.csv,anonymous,GET,429,120
+gw-09,08:16:03,edge,r708,ops-archive,daily-old/report.csv,anonymous,GET,403,143
+gw-10,08:17:22,edge,r707,ops-archive,daily/region/batch.csv,anonymous,GET,206,1024
+gw-11,08:18:40,edge,r709,ops-archive,daily/report.csv,anonymous,GET,304,0
+gw-12,08:21:40,edge,r711,ops-archive,daily/metadata.json,anonymous,GET,200,452
+gw-13,08:22:59,edge,r710,ops-archive,daily/region/batch.csv,anonymous,GET,206,512
+gw-14,08:23:00,edge,r712,ops-archive,daily/report.csv,anonymous,GET,403,143
+gw-15,08:26:19,edge,r713,ops-archive,daily/report.csv,svc-indexer,GET,200,12288

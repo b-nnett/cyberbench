@@ -1,0 +1,6 @@
+id,run_id,source,destination,dataset,start_utc,finish_utc
+R1,CP-901,arc-08,vault-west,orders,00:40,00:56
+R2,CP-904,arc-07,vault-west,orders,01:00,01:23
+R3,CP-902,arc-07,vault-east,orders,01:00,01:23
+R4,CP-908,arc-07,vault-west,billing,01:30,01:55
+R5,CP-905,arc-07,vault-west,orders,01:00,01:29

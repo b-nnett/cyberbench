@@ -1,0 +1,9 @@
+id,exception,user,document,role,state,start,end
+a-01,ex-11,u-15,doc-29,edit,approved,09:00,11:00
+a-02,ex-12,u-13,doc-29,view,approved,09:00,12:00
+a-03,ex-13,u-13,doc-29,edit,declined,09:00,12:00
+a-04,ex-14,u-14,doc-47,view,approved,08:00,10:45
+a-05,ex-15,u-15,doc-47,edit,pending,10:00,18:00
+a-06,ex-16,u-16,doc-49,edit,approved,10:00,18:00
+a-07,ex-17,u-14,doc-47,view,approved,10:45,11:45
+a-08,ex-18,u-17,doc-47,view,approved,11:01,14:00

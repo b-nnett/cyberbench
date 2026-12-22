@@ -1,0 +1,6 @@
+id,job,scope,principal,team,from_utc,until_utc
+W11,nightly-close,ledger-prod,svc-j8,payments,2026-01-01T00:00:00Z,2026-05-07T00:00:00Z
+W12,nightly-close,ledger-stage,svc-p4,accounts,2026-01-01T00:00:00Z,2026-09-01T00:00:00Z
+W13,nightly-close,ledger-prod,svc-a7,accounts,2026-05-07T00:00:00Z,2026-08-01T00:00:00Z
+W14,nightly-close,ledger-prod,svc-e1,accounts,2026-08-01T00:00:00Z,2027-01-01T00:00:00Z
+W15,weekly-close,ledger-prod,svc-a9,accounts,2026-01-01T00:00:00Z,2026-10-01T00:00:00Z

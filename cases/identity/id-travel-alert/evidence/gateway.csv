@@ -1,0 +1,9 @@
+id,auth_id,device,connection,egress_ip,route,decision
+G306,A501,d54,c425,198.51.100.77,gw-ams,pass
+G308,A502,d16,c531,192.0.2.41,gw-lon,pass
+G309,A503,d54,c862,192.0.2.41,gw-lon,pass
+G310,A504,d51,c911,192.0.2.41,gw-lon,pass
+G311,A505,d54,c862,203.0.113.28,gw-sin,block
+G312,A506,d16,c531,198.51.100.77,gw-ams,pass
+G313,A507,d54,c862,198.51.100.77,gw-ams,pass
+G314,A508,d51,c911,192.0.2.41,gw-lon,pass

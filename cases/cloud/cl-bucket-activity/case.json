@@ -1,0 +1,36 @@
+{
+  "title": "Assess a storage access incident",
+  "brief": "A release team briefly changed access on the ops-archive bucket. The data handling team needs a scope assessment for this bucket only. All times are UTC on 2026-03-12. The bucket started private. In changes.csv, only applied events change access, exactly at the logged time. Allow grants anonymous download to every key starting with the specified prefix. Revoke ends that same grant. Inventory was constant. The gateway export covers all requests in the review period. Only anonymous GETs with status 200 or 206 and positive bytes_out confirm delivery of object data to an anonymous client. A request can be logged by both the edge and the origin. Each request ID denotes one delivery regardless of the number of log rows. The incident policy requires a data-handling referral for any confirmed anonymous delivery of restricted data. Exposure of restricted data without confirmed delivery requires a permissions review. Other cases stay with the release team.",
+  "questions": {
+    "public_window": {
+      "ask": "Give the start and exclusive end of the anonymous download window in ops-archive as one HH:MM:SS/HH:MM:SS string. Cite exactly the two changes that set these boundaries.",
+      "answer": ["08:14:20/08:23:00"],
+      "support": [["chg-53"], ["chg-60"]],
+      "why": "The first applied allow on ops-archive starts the window. The failed revocation did not end it. The applied revocation at 08:23:00 did."
+    },
+    "at_risk": {
+      "ask": "List every restricted object_id in ops-archive that the grant made available, including any without a successful download. Cite the applied allow and the matching inventory rows only.",
+      "answer": ["obj-21", "obj-26", "obj-32"],
+      "support": [["chg-53"], ["inv-03"], ["inv-05"], ["inv-08"]],
+      "why": "These three restricted keys begin with daily/. The similarly named daily-old/ prefix falls outside the grant."
+    },
+    "delivered": {
+      "ask": "Which of those restricted object_id values had confirmed anonymous delivery during the window? Use none if there were no deliveries. Cite only the inventory rows of delivered objects and one gateway row for every qualifying request. If none, cite the two window boundaries instead.",
+      "answer": ["obj-21", "obj-32"],
+      "support": [["inv-03"], ["inv-08"], ["gw-05", "gw-07"], ["gw-10"], ["gw-13"]],
+      "why": "The two observations of r704 describe one delivery of obj-21. Both r707 and r710 delivered parts of obj-32. The HEAD and denied GET for obj-26 do not show a body transfer."
+    },
+    "bytes_delivered": {
+      "ask": "Report total bytes_out across distinct confirmed anonymous requests for restricted data during the window as one base-10 integer string without separators. Count each distinct request, even for the same object. Cite only one gateway row per counted request. For zero, cite both window boundaries instead.",
+      "answer": ["13824"],
+      "support": [["gw-05", "gw-07"], ["gw-10"], ["gw-13"]],
+      "why": "The full transfer was 12288 bytes. The two partial transfers were 1024 and 512 bytes. The duplicate observation of r704 contributes no additional bytes."
+    },
+    "route": {
+      "ask": "Select the required referral for ops-archive using exactly one of data-handling, permissions-review or release-team. For a data-handling referral cite only the earliest qualifying restricted delivery's gateway row (one copy) and its inventory row. For either other route cite only the applied allow and revoke.",
+      "answer": ["data-handling"],
+      "support": [["gw-05", "gw-07"], ["inv-03"]],
+      "why": "The restricted inventory classification and confirmed anonymous transfer of obj-21 at 08:15:30 already satisfy the referral rule."
+    }
+  }
+}

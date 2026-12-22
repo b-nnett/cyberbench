@@ -1,0 +1,4 @@
+id,service,status,incumbent,candidate,min_reduction_pct
+CH21,checkout,draft,v6,v9,50
+CH22,cart,approved,v4,v6,15
+CH23,checkout,approved,v6,v8,30

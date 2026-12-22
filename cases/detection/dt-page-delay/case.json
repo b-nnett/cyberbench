@@ -1,0 +1,88 @@
+{
+  "title": "Audit response times for overnight priority pages",
+  "brief": "Audit P1 notifications opened between 00:00 inclusive and 06:00 exclusive UTC on 4 August. All times refer to that date. A delivery retry is a new notification for the same incident. For each incident, use the earliest delivered P1 notification inside the window as the start. Failed deliveries never start a timer. A human ack with result ok for the same incident at or after that start stops the timer, even if recorded after 06:00. Automation and rejected acknowledgements do not count. The log is complete through 06:20 inclusive. Acknowledge within 10 minutes inclusive. If still unacknowledged, use 06:20 to measure elapsed time. Use the team assigned to the starting notification even if a retry is routed elsewhere.",
+  "questions": {
+    "late_ack": {
+      "ask": "Return incident values acknowledged by a human after the deadline. Cite only the starting notice and the first qualifying acknowledgement for each.",
+      "answer": [
+        "inc-3271",
+        "inc-7362",
+        "inc-2125"
+      ],
+      "support": [
+        [
+          "N32710"
+        ],
+        [
+          "N73620"
+        ],
+        [
+          "N21250"
+        ],
+        [
+          "K89012"
+        ],
+        [
+          "K92742"
+        ],
+        [
+          "K75032"
+        ]
+      ],
+      "why": "The three late acknowledgements arrived 11, 14 and 14 minutes after the first delivered priority page. A retry does not reset the clock."
+    },
+    "pending": {
+      "ask": "Return incident values still unacknowledged at cutoff. Cite only the starting notice for each.",
+      "answer": [
+        "inc-5352",
+        "inc-2559"
+      ],
+      "support": [
+        [
+          "N53520"
+        ],
+        [
+          "N25590"
+        ]
+      ],
+      "why": "Two incidents have only automation or denied responses after delivery. A human response before delivery cannot satisfy the timer."
+    },
+    "worst_delay": {
+      "ask": "Which incident had the longest elapsed time, including pending incidents? Return incident=minutes with an integer. Cite just the starting notice and, if applicable, the qualifying response.",
+      "answer": [
+        "inc-5352=194"
+      ],
+      "support": [
+        [
+          "N53520"
+        ]
+      ],
+      "why": "The longest outstanding incident has no qualifying response. Count up to the review cutoff, not the end of the shift."
+    },
+    "follow_up": {
+      "ask": "Return team=count for each team with at least one missed deadline, counting both late and pending incidents. Cite only the starting notice for every missed incident.",
+      "answer": [
+        "runtime=4",
+        "network=1"
+      ],
+      "support": [
+        [
+          "N32710"
+        ],
+        [
+          "N73620"
+        ],
+        [
+          "N21250"
+        ],
+        [
+          "N53520"
+        ],
+        [
+          "N25590"
+        ]
+      ],
+      "why": "Four missed deadlines belong to runtime and one to network. No retry transfers accountability to backup."
+    }
+  }
+}

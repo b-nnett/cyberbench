@@ -1,0 +1,16 @@
+id,utc,session,op,object,result
+E80,2026-03-19T10:01:50Z,f18,download,report-02,ok
+E81,2026-03-19T10:02:00Z,f18,download,report-12,ok
+E82,2026-03-19T10:02:02Z,c72,download,report-02,ok
+E83,2026-03-19T10:02:50Z,c63,download,report-18,denied
+E84,2026-03-19T10:03:17Z,f65,list,folder-91,ok
+E85,2026-03-19T10:03:24Z,f65,download,report-31,ok
+E86,2026-03-19T10:04:50Z,c46,download,report-20,ok
+E87,2026-03-19T10:06:17Z,f18,download,report-12,ok
+E88,2026-03-19T10:08:01Z,c63,download,report-41,denied
+E89,2026-03-19T10:08:36Z,f65,download,report-38,ok
+E90,2026-03-19T10:08:58Z,p94,preview,report-04,ok
+E91,2026-03-19T10:09:31Z,f77,download,report-83,ok
+E92,2026-03-19T10:09:55Z,f18,download,report-48,denied
+E93,2026-03-19T10:10:00Z,f65,download,report-58,ok
+E94,2026-03-19T10:11:32Z,f18,download,report-59,denied

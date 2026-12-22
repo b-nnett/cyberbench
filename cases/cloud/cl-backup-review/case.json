@@ -1,0 +1,36 @@
+{
+  "title": "Reconcile managed backup retention before sign-off",
+  "brief": "At 12:00 UTC on 2026-04-01, a reviewer must sign off production backups in the east region. Inventory is authoritative for region, environment and tier. A policy applies to a tier from its effective_from date at 00:00 UTC if it is published. Use the most recent effective published policy per tier. Use the last successful observation per database at or before sign-off. All observation times refer to the review date. A database meets its policy when retention_days is at least minimum_days. A waiver covers only the stated database when approved, from start_date inclusive to end_date exclusive, at midnight UTC, and only if the observed retention meets its temporary_floor_days. A waiver can defer a fix but cannot change measured policy drift. For each uncovered shortfall, propose the smallest whole-day increase that meets policy. Leave all other databases alone.",
+  "questions": {
+    "policy_versions": {
+      "ask": "List the effective policy_id values for the tiers present in scope at sign-off. Cite only the selected policy rows.",
+      "answer": ["pol-12", "pol-15"],
+      "support": [["p12"], ["p15"]],
+      "why": "The standard policy effective in March supersedes its January version. The April draft has no force. The published June critical policy is still in the future."
+    },
+    "below_minimum": {
+      "ask": "List the database IDs with retention below policy in scope, before considering waivers. Cite the inventory and selected observation for each listed database plus the applied policy row for each affected tier. For an empty result use none and cite the effective policies.",
+      "answer": ["db-204", "db-205", "db-209", "db-217"],
+      "support": [["i02"], ["m09"], ["i03"], ["m03"], ["i05"], ["m11"], ["i08"], ["m08"], ["p12"], ["p15"]],
+      "why": "The standard databases db-204 and db-209 are below 14 days. The critical databases db-205 and db-217 are below 35. The later successful observation of db-213 shows exactly 35 days."
+    },
+    "deferred": {
+      "ask": "Which of those database IDs may defer a fix? Cite only the applicable waiver and selected observation for each deferred database. For an empty result use none and cite all waivers for below-minimum databases.",
+      "answer": ["db-205"],
+      "support": [["w12"], ["m03"]],
+      "why": "The approved waiver for db-205 starts on the review date and the observed retention equals its 21-day floor."
+    },
+    "rejected_waivers": {
+      "ask": "For each non-covering waiver on a below-minimum in-scope database, report one waiver_id=reason string. Choose the first applicable reason in order from not-approved, out-of-window and below-floor. Cite only each rejected waiver row and, for below-floor, its selected observation. For no rejections use none and cite the effective policies.",
+      "answer": ["ex-40=out-of-window", "ex-44=below-floor", "ex-49=not-approved"],
+      "support": [["w10"], ["w14"], ["m11"], ["w16"]],
+      "why": "The approval for db-204 ended at midnight. The 7 days observed on db-209 miss the temporary 10-day floor. The db-217 request remains pending."
+    },
+    "changes": {
+      "ask": "Give the required increases now, each as database=days where days is the additional whole days in decimal, without a plus sign. Cite only each database's selected observation and the effective policies used to compute these increases. If none, answer none and cite the effective policies.",
+      "answer": ["db-204=4", "db-209=7", "db-217=5"],
+      "support": [["m09"], ["m11"], ["m08"], ["p12"], ["p15"]],
+      "why": "Raise db-204 from 10 to 14, db-209 from 7 to 14 and db-217 from 30 to 35. The only valid deferral is db-205."
+    }
+  }
+}

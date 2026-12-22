@@ -1,0 +1,7 @@
+id,workspace,client,display,publisher,approved_scopes
+C14,w2,app-807,Minute Book,press-8,calendar.read|profile.read
+C15,w2,app-921,Minute Book,press-5,profile.read
+C16,w2,app-114,Chart Sheets,press-3,files.read|profile.read
+C17,w5,app-807,Minute Book,press-8,calendar.read|profile.read|mail.read
+C18,w2,app-733,Inbox Tidy,press-5,mail.read|mail.label
+C19,w5,app-921,Minute Book,press-5,calendar.read|profile.read

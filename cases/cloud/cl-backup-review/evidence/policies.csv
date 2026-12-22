@@ -1,0 +1,7 @@
+id,policy_id,tier,effective_from,status,minimum_days
+p10,pol-10,standard,2026-01-01,published,7
+p11,pol-11,critical,2026-01-01,published,28
+p12,pol-12,standard,2026-03-01,published,14
+p13,pol-13,standard,2026-04-01,draft,21
+p15,pol-15,critical,2026-02-01,published,35
+p16,pol-16,critical,2026-06-01,published,42

@@ -1,0 +1,7 @@
+id,waiver_id,database,status,start_date,end_date,temporary_floor_days
+w10,ex-40,db-204,approved,2026-03-01,2026-04-01,7
+w11,ex-41,db-206,approved,2026-03-10,2026-04-10,14
+w12,ex-42,db-205,approved,2026-04-01,2026-04-15,21
+w14,ex-44,db-209,approved,2026-03-26,2026-04-07,10
+w15,ex-45,db-213,revoked,2026-03-01,2026-04-14,7
+w16,ex-49,db-217,pending,2026-04-01,2026-04-14,28

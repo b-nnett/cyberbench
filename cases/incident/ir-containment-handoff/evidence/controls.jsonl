@@ -1,0 +1,14 @@
+{"id":"A01","asset_id":"WS-71","action_time":"09:19:00","received":"09:20:00","action":"isolate","result":"applied"}
+{"id":"A02","asset_id":"WS-19","action_time":"09:20:12","received":"09:20:40","action":"isolate","result":"applied"}
+{"id":"A03","asset_id":"WS-19","action_time":"09:32:50","received":"09:32:51","action":"release","result":"queued"}
+{"id":"A04","asset_id":"CT-29","action_time":"09:38:00","received":"09:39:59","action":"isolate","result":"applied"}
+{"id":"A05","asset_id":"WS-71","action_time":"09:31:12","received":"10:05:12","action":"isolate","result":"applied"}
+{"id":"A06","asset_id":"WS-71","action_time":"09:36:00","received":"09:36:02","action":"release","result":"applied"}
+{"id":"A07","asset_id":"WS-44","action_time":"09:48:00","received":"09:48:10","action":"isolate","result":"applied"}
+{"id":"A08","asset_id":"WS-71","action_time":"10:25:20","received":"10:25:21","action":"isolate","result":"failed"}
+{"id":"A09","asset_id":"WS-27","action_time":"09:52:42","received":"09:52:43","action":"isolate","result":"applied"}
+{"id":"A10","asset_id":"CT-29","action_time":"10:13:59","received":"10:14:00","action":"release","result":"applied"}
+{"id":"A11","asset_id":"WS-27","action_time":"10:29:30","received":"10:32:01","action":"release","result":"applied"}
+{"id":"A12","asset_id":"CT-29","action_time":"10:18:41","received":"10:18:50","action":"isolate","result":"failed"}
+{"id":"A13","asset_id":"CT-29","action_time":"10:32:14","received":"10:32:15","action":"isolate","result":"applied"}
+{"id":"A14","asset_id":"CT-17","action_time":"10:23:30","received":"10:24:20","action":"release","result":"applied"}

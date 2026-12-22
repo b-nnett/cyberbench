@@ -1,0 +1,42 @@
+{
+  "title": "Reconcile audit delivery across an archive migration",
+  "brief": "An archive migration coincided with a delivery alert. Review the billing-prod audit stream at 16:00 UTC on 2026-05-11. All times are UTC on that day. Ignore observations after the cutoff. Each nonempty batch has a delivery deadline exactly 10 minutes after closed_at. Evaluate only batches whose deadline has arrived, including equality. Choose the active route by stream and batch close time, from start inclusive to end exclusive. The destination stays fixed for the batch even after a cutover. Receipts are complete through the cutoff. A committed receipt gives the cumulative number of distinct records stored at that destination for that batch. Never add snapshots together. Only a committed receipt at the required destination for the entire expected count establishes completion. Other receipt states do not change stored counts. If no matching committed receipt exists, zero records are confirmed there. A batch still incomplete at review requires a replay of the whole batch to its required destination. Replays are idempotent. The queue export lists one row per job with its creation time and state. Only queued and running jobs created by the cutoff for the exact batch and destination count as open work. Avoid duplicate jobs.",
+  "questions": {
+    "routes": {
+      "ask": "List the distinct archive names required for the evaluated batches. Cite just the applicable rows in routes.csv.",
+      "answer": ["arc-1", "arc-4"],
+      "support": [["rt-10"], ["rt-14"]],
+      "why": "The approved routing for billing-prod audit changes at 15:30. Closing before the boundary selects arc-1 even if the delivery arrives later."
+    },
+    "late_complete": {
+      "ask": "For every batch that completed after its deadline but by review, give batch=minutes_late with whole minutes past the deadline as decimal digits. Cite the producer row, applicable route and first full qualifying receipt for each. If there are none, use none and cite just the applicable routes.",
+      "answer": ["b41=1", "b47=6"],
+      "support": [["src-02"], ["rt-10"], ["rc-07"], ["src-10"], ["rt-14"], ["rc-22"]],
+      "why": "Batch b41 completed at 15:16 against a deadline of 15:15. Batch b47 completed at 15:51 against 15:45. Batches b45 and b50 completed exactly on time."
+    },
+    "incomplete": {
+      "ask": "Before queue reconciliation, report each evaluated batch still missing records as batch=archive. Cite its producer row, applicable route and latest committed receipt at that archive by review if one exists. Omit failed receipts and other destinations. For no gaps, use none and cite the applicable routes.",
+      "answer": ["b42=arc-1", "b44=arc-1", "b46=arc-4", "b49=arc-4"],
+      "support": [["src-04"], ["src-06"], ["src-08"], ["src-13"], ["rt-10"], ["rt-14"], ["rc-12"], ["rc-21"]],
+      "why": "No qualifying commits exist for b42 or b46. Only 76 records from b44 and 85 from b49 appear at the correct destinations by 16:00. The later full receipt for b49 is outside the review."
+    },
+    "missing_records": {
+      "ask": "Report the remaining record deficit at each required archive as archive=count in decimal, including zero counts. Cite only the producer rows for incomplete evaluated batches and the latest committed receipt for each at the required archive by review, where present. For no gaps, cite just the applicable routes.",
+      "answer": ["arc-1=67", "arc-4=99"],
+      "support": [["src-04"], ["src-06"], ["src-08"], ["src-13"], ["rc-12"], ["rc-21"]],
+      "why": "At arc-1 the 35 records of b42 and 32 outstanding from b44 total 67. At arc-4 all 51 of b46 plus the 48 outstanding from b49 total 99."
+    },
+    "existing_work": {
+      "ask": "Which job IDs already cover a required replay? Give job values from the queue. Cite only the qualifying queue rows and their matching producer and route rows. For no qualifying work use none and cite the applicable routes.",
+      "answer": ["job-73", "job-79"],
+      "support": [["q-03"], ["src-04"], ["rt-10"], ["q-09"], ["src-13"], ["rt-14"]],
+      "why": "An open job targets b42 at arc-1. The job for b49 at arc-4 is running. A job sent to the previous archive cannot repair a gap at the new destination."
+    },
+    "dispatch": {
+      "ask": "Which new replays should be enqueued? Give one batch=archive pair per new job. Cite each selected producer row and route plus all queue rows created by review for that batch, even when the job failed or names a different destination. Do not cite receipts. If no new work is needed, answer none and cite just the applicable routes.",
+      "answer": ["b44=arc-1", "b46=arc-4"],
+      "support": [["src-06"], ["rt-10"], ["q-04"], ["q-05"], ["src-08"], ["rt-14"], ["q-06"]],
+      "why": "The b44 job for arc-1 failed and its open replacement targets arc-4. Only the old destination has a job for b46 at review. The new job recorded after 16:00 cannot be counted yet."
+    }
+  }
+}

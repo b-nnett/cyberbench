@@ -1,0 +1,14 @@
+id,event,time,user,document,action,result
+log-01,ev-201,10:59:58,u-15,doc-29,edit,success
+log-02,ev-202,11:00:00,u-15,doc-29,edit,denied
+log-03,ev-203,11:00:03,u-11,doc-29,preview,success
+log-04,ev-204,11:00:08,u-16,doc-49,edit,success
+log-05,ev-205,11:00:10,u-13,doc-29,metadata,success
+log-06,ev-206,11:00:11,u-16,doc-47,preview,denied
+log-07,ev-207,11:00:13,u-13,doc-29,preview,success
+log-08,ev-208,11:00:14,u-17,doc-24,edit,success
+log-09,ev-209,11:00:14,u-15,doc-47,edit,denied
+log-10,ev-210,11:00:21,u-15,doc-32,preview,success
+log-11,ev-211,11:00:29,u-12,doc-47,preview,success
+log-12,ev-212,11:00:54,u-14,doc-47,preview,success
+log-13,ev-213,11:01:00,u-17,doc-47,preview,success

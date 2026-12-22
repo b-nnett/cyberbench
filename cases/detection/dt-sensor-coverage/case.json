@@ -1,0 +1,122 @@
+{
+  "title": "Find endpoints with a silent or unhealthy sensor",
+  "brief": "At 14:00 UTC on 18 June, review active production workstations. All times are UTC on that date. Join on asset AND the current installation ID. Retired assets and test devices are excluded. The latest received heartbeat by cutoff, including equality, determines status. Ignore older installations even if they are still sending. Mark a device stale if the latest such pulse is more than 20 minutes old. Of the remaining devices, mark any state other than ok unhealthy. There is at least one matching pulse for each in-scope asset. Times are unique per installation. Defer intervention only if an approved maintenance record for that asset covers the cutoff with start inclusive and end exclusive. Page the assigned team for all remaining stale or unhealthy assets.",
+  "questions": {
+    "stale": {
+      "ask": "Return all stale asset values before deferrals. Cite only the fleet row and the status-determining pulse for each.",
+      "answer": [
+        "ws-107",
+        "ws-131",
+        "ws-143",
+        "ws-157",
+        "ws-188"
+      ],
+      "support": [
+        [
+          "A107"
+        ],
+        [
+          "P1073"
+        ],
+        [
+          "A131"
+        ],
+        [
+          "P1313"
+        ],
+        [
+          "A143"
+        ],
+        [
+          "P1433"
+        ],
+        [
+          "A157"
+        ],
+        [
+          "P1573"
+        ],
+        [
+          "A188"
+        ],
+        [
+          "P1883"
+        ]
+      ],
+      "why": "Five current installations last reported at 13:27. A recent pulse from a retired installation cannot restore coverage. Exactly 13:40 still qualifies as fresh."
+    },
+    "unhealthy": {
+      "ask": "Return all unhealthy asset values before deferrals. Cite only the fleet row and the status-determining pulse for each.",
+      "answer": [
+        "ws-124",
+        "ws-158",
+        "ws-229"
+      ],
+      "support": [
+        [
+          "A124"
+        ],
+        [
+          "P1243"
+        ],
+        [
+          "A158"
+        ],
+        [
+          "P1583"
+        ],
+        [
+          "A229"
+        ],
+        [
+          "P2293"
+        ]
+      ],
+      "why": "Three current sensors report error while fresh. ws-107 also reports error, but the stale classification takes precedence."
+    },
+    "deferred": {
+      "ask": "Return affected assets covered by maintenance at cutoff. Cite only their qualifying maintenance rows.",
+      "answer": [
+        "ws-124",
+        "ws-143"
+      ],
+      "support": [
+        [
+          "M9"
+        ],
+        [
+          "M11"
+        ]
+      ],
+      "why": "M11 starts at the cutoff and counts. M8 ends at cutoff. M13 is for a test workstation."
+    },
+    "routing": {
+      "ask": "Return the distinct teams to page. Cite just the fleet row for each asset requiring immediate intervention.",
+      "answer": [
+        "east",
+        "south"
+      ],
+      "support": [
+        [
+          "A107"
+        ],
+        [
+          "A131"
+        ],
+        [
+          "A157"
+        ],
+        [
+          "A158"
+        ],
+        [
+          "A188"
+        ],
+        [
+          "A229"
+        ]
+      ],
+      "why": "Six workstations require immediate intervention after both approved maintenance windows are applied."
+    }
+  }
+}

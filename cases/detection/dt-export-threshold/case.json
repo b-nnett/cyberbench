@@ -1,0 +1,104 @@
+{
+  "title": "Triage a burst of customer-data exports",
+  "brief": "Review the 09:00 to 10:00 UTC shift on 6 July. The transfer log covers exactly that hour. Monitor only successful external transfers of restricted data. Receipts with the same object in the same tenant to the same partner represent delivery retries and have consistent sizes. Count that object once for this tenant and partner, using its earliest qualifying receipt by UTC. Distinct objects are additive. For each tenant and partner compare the sum of delivered MiB with the tenant's threshold. Reaching the threshold triggers an alert. An approved exception for the exact tenant and partner covers a triggered alert only if its cap is at least the whole sum. All listed exception decisions apply to this shift. Escalate every uncovered alert.",
+  "questions": {
+    "volume": {
+      "ask": "Report each triggered pair as tenant/partner=MiB with a decimal integer. Cite only the earliest qualifying transfer for every counted object in triggered pairs.",
+      "answer": [
+        "org-12/zen=92",
+        "org-15/zen=120",
+        "org-19/alba=105",
+        "org-28/sky=110"
+      ],
+      "support": [
+        [
+          "F1669"
+        ],
+        [
+          "F1733"
+        ],
+        [
+          "F3678"
+        ],
+        [
+          "F4347"
+        ],
+        [
+          "F4985"
+        ],
+        [
+          "F7186"
+        ],
+        [
+          "F7496"
+        ],
+        [
+          "F7981"
+        ],
+        [
+          "F9469"
+        ]
+      ],
+      "why": "Four pairs reach their thresholds. org-14 to sky stays one MiB below its threshold. Counting retries twice would generate a false alert."
+    },
+    "at_limit": {
+      "ask": "Return the tenant/partner pair exactly at threshold. Cite only its tenant record and its first qualifying receipt per counted object.",
+      "answer": [
+        "org-12/zen"
+      ],
+      "support": [
+        [
+          "T12"
+        ],
+        [
+          "F1733"
+        ],
+        [
+          "F4985"
+        ],
+        [
+          "F7186"
+        ]
+      ],
+      "why": "40, 32 and 20 MiB total exactly the threshold of 92 MiB."
+    },
+    "exempt": {
+      "ask": "Return covered triggered pairs as tenant/partner. Cite only the exception rows that cover them.",
+      "answer": [
+        "org-12/zen"
+      ],
+      "support": [
+        [
+          "X47"
+        ]
+      ],
+      "why": "Only the approved 100 MiB cap for org-12 to zen covers the full total."
+    },
+    "escalate": {
+      "ask": "List uncovered triggered pairs as tenant/partner. For those pairs cite only their tenant records and every exception record for the exact pair regardless of decision or cap.",
+      "answer": [
+        "org-15/zen",
+        "org-19/alba",
+        "org-28/sky"
+      ],
+      "support": [
+        [
+          "T15"
+        ],
+        [
+          "T19"
+        ],
+        [
+          "T28"
+        ],
+        [
+          "X54"
+        ],
+        [
+          "X22"
+        ]
+      ],
+      "why": "One request is pending, one tenant has approval for a different partner and the third transfer exceeds the approved cap by one MiB."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+id,batch_id,accepted_or_rejected_utc,tenant,channel,result
+Q01,B-080,06:39,production,customer,accepted
+Q02,B-081,06:40,production,customer,accepted
+Q03,B-082,06:42,production,customer,accepted
+Q04,B-083,06:47,production,customer,rejected
+Q05,B-084,06:52,test,customer,accepted
+Q06,B-085,06:59,production,import,accepted
+Q07,B-086,07:00,production,customer,accepted
+Q08,B-087,07:01,production,customer,rejected
+Q09,B-088,07:04,production,import,accepted
+Q10,B-089,07:11,production,customer,accepted
+Q11,B-090,07:12,production,customer,accepted
+Q12,B-091,07:19,production,customer,accepted

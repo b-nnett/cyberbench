@@ -1,0 +1,93 @@
+{
+  "title": "Choose a consistent recovery point for returns",
+  "brief": "A faulty import altered production returns. Prepare the recovery decision as of 07:45 UTC on 2026-04-22. Every record is from that date. The boundary of possible corruption is the first committed production write classified as bad_mapping in the audit log. Audit timestamps include an offset from UTC. All other clocks use UTC. Ignore test tenants and rejected writes.\n\nA usable checkpoint needs both a ledger snapshot and a documents snapshot at the same as_of_utc under the same checkpoint_id. Both must be locked, strictly earlier than the boundary and have a passing restore check. Use the latest check completed by 07:45 inclusive for each snapshot. An unchecked snapshot cannot be used. Choose the newest usable checkpoint. Request a recovery exception if the boundary is more than 30 minutes after the chosen checkpoint. A separate immutable queue records customer intake. Prepare the initial replay from that queue for the interval after the checkpoint through the last instant before corruption. Later intake requires a separate review.",
+  "questions": {
+    "boundary_utc": {
+      "ask": "Report the corruption boundary in UTC as HH:MM using a 24-hour clock. Cite only the audit row establishing that boundary.",
+      "answer": [
+        "07:12"
+      ],
+      "support": [
+        [
+          "U05"
+        ]
+      ],
+      "why": "The first committed bad mapping in production is at 09:12 with an offset of +02:00. The write at 03:14 with an offset of -04:00 occurred two minutes later."
+    },
+    "rejected_snapshot": {
+      "ask": "Consider the newest complete, fully locked checkpoint strictly before the boundary, ignoring check outcomes at first. Which snapshot_id values disqualify that checkpoint on restore checks? Cite only each disqualifying snapshot row and its effective check.",
+      "answer": [
+        "DOC-433"
+      ],
+      "support": [
+        [
+          "S06"
+        ],
+        [
+          "V09"
+        ]
+      ],
+      "why": "RC-434 lacks a lock on its documents. In RC-433 the effective check on DOC-433 failed at 07:38. The successful recheck at 07:48 was too late."
+    },
+    "restore_pair": {
+      "ask": "Return both snapshot_id values to restore. Cite only the two selected snapshot rows and the effective restore check for each.",
+      "answer": [
+        "LED-432",
+        "DOC-432"
+      ],
+      "support": [
+        [
+          "S03"
+        ],
+        [
+          "S04"
+        ],
+        [
+          "V03"
+        ],
+        [
+          "V08"
+        ]
+      ],
+      "why": "RC-432 is locked and has two passing checks as of 07:45. The later complete pairs have a failed check, lack a lock or fall at or after the corruption boundary."
+    },
+    "decision": {
+      "ask": "Return request_exception or proceed_within_target based on the 30-minute recovery objective. Cite only the boundary audit row and both selected snapshot rows.",
+      "answer": [
+        "request_exception"
+      ],
+      "support": [
+        [
+          "U05"
+        ],
+        [
+          "S03"
+        ],
+        [
+          "S04"
+        ]
+      ],
+      "why": "The gap from 06:40 to 07:12 is 32 minutes, two minutes beyond the objective."
+    },
+    "replay": {
+      "ask": "Which batch_id values belong in the initial replay? Include only accepted production batches from the customer channel in the specified interval. Cite only the included queue rows.",
+      "answer": [
+        "B-082",
+        "B-086",
+        "B-089"
+      ],
+      "support": [
+        [
+          "Q03"
+        ],
+        [
+          "Q07"
+        ],
+        [
+          "Q10"
+        ]
+      ],
+      "why": "The checkpoint includes B-081 at 06:40. B-082, B-086 and B-089 were accepted later but before 07:12. Intake exactly at 07:12 is held back."
+    }
+  }
+}

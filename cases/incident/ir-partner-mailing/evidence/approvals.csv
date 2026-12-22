@@ -1,0 +1,7 @@
+id,domain,region,start_utc,end_utc,status
+P1,relay.test,west,08:00,13:00,active
+P2,hub.test,central,09:00,14:00,pending
+P3,courier.test,east,09:15,10:15,active
+P4,courier.test,west,09:00,13:00,suspended
+P5,hub.test,west,10:00,12:00,active
+P6,relay.test,east,11:00,13:00,active

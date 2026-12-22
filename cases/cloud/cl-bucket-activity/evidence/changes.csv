@@ -1,0 +1,8 @@
+id,time,bucket,prefix,action,result
+chg-50,08:10:00,ops-sandbox,daily/,allow,applied
+chg-51,08:12:00,ops-archive,daily/,allow,rejected
+chg-53,08:14:20,ops-archive,daily/,allow,applied
+chg-55,08:16:10,ops-archive,daily/,revoke,failed
+chg-56,08:19:33,ops-sandbox,daily/,revoke,applied
+chg-60,08:23:00,ops-archive,daily/,revoke,applied
+chg-63,08:26:10,ops-archive,daily/,allow,rejected

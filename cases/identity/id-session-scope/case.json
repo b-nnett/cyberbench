@@ -1,0 +1,36 @@
+{
+  "title": "Follow the sessions of a missing tablet",
+  "brief": "Reconstruct the incident for ticket it-177 as of 10:10:00 UTC on 19 March 2026. Use the interval from lost_utc inclusive to the cutoff exclusive. Start with the SSO session active on the reported owner and asset at loss. Follow every level of parent links, including children created after the loss. Each child is an independent session with its own expiry. Only an ok revocation ends that specific session, with no effect on descendants. A session expiring exactly at cutoff is already inactive then. Some logs extend beyond the cutoff. Ignore later activity for this handoff.",
+  "questions": {
+    "root": {
+      "ask": "Return the SSO session value at the root of this investigation. Cite the intake record and the matching active SSO row.",
+      "answer": ["m13"],
+      "support": [["I63"], ["S24"]],
+      "why": "u37 reported pad-41 missing at 10:02. Its previous SSO session m52 had already expired. The active session on pad-14 belongs to a different asset."
+    },
+    "lineage": {
+      "ask": "Return all descendant session values issued before cutoff, including expired and revoked descendants. Exclude the root from the answer. Cite the root session row and every descendant session row only.",
+      "answer": ["c63", "c37", "c10", "f18", "f65", "p94"],
+      "support": [["S24"], ["S26"], ["S27"], ["S29"], ["S30"], ["S32"], ["S33"]],
+      "why": "Three direct children belong to m13. The files branch has two more sessions under c63 and a preview child under f65."
+    },
+    "downloads": {
+      "ask": "Return distinct object values for successful download operations in the affected lineage during the interval. Cite only the qualifying access rows, including every repeated successful download.",
+      "answer": ["report-12", "report-31", "report-38"],
+      "support": [["E81"], ["E85"], ["E87"], ["E89"]],
+      "why": "The first download is exactly at loss. report-12 appears twice. Preview and list activity are outside scope, as is the report-58 download at cutoff."
+    },
+    "after_revocation": {
+      "ask": "Which descendants still completed a successful operation of any type after the root was revoked and before cutoff? Return session values. Cite the root revocation and all such successful access rows only.",
+      "answer": ["f65", "p94"],
+      "support": [["V51"], ["E89"], ["E90"]],
+      "why": "The files download at 10:08:36 and preview at 10:08:58 both succeeded after 10:07:27. The successful download by f77 belongs to another tablet."
+    },
+    "containment": {
+      "ask": "Return the session values requiring immediate revocation at cutoff, meaning all still active in this lineage. For each returned session cite its issuance row and any revocation attempts on that specific session before cutoff. Cite nothing else.",
+      "answer": ["f18", "f65", "p94"],
+      "support": [["S30"], ["S32"], ["S33"], ["V53"], ["V55"]],
+      "why": "f18 was still active despite a later successful revocation. Attempts on f65 and p94 failed. c37 expired exactly at cutoff. The other branches and root were already revoked."
+    }
+  }
+}

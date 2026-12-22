@@ -1,0 +1,83 @@
+{
+  "title": "Decide whether a replacement detector can go live",
+  "brief": "The operations team is replaying two alert rules against the same 800 reviewed events. Use the approved change for the checkout service only. The review table is complete. One event may have several revisions. Use the highest revision, regardless of file order. Treat confirmed as positive and benign as negative. Exclude unresolved reviews from both measures. Each rule has one decision per event. A page for a benign event is a false positive. A quiet decision on a confirmed event is a miss. To ship, the candidate must cut false positives by at least the approved percentage relative to the incumbent, with zero new critical misses. A new critical miss is a confirmed critical event that paged under the incumbent and became quiet under the candidate. Base the decision solely on this replay.",
+  "questions": {
+    "scope": {
+      "ask": "Return the approved candidate version. Cite only its change record.",
+      "answer": [
+        "v8"
+      ],
+      "support": [
+        [
+          "CH23"
+        ]
+      ],
+      "why": "The v9 entry for checkout is still in draft."
+    },
+    "false_positives": {
+      "ask": "Return one string per in-scope rule as version=count using integer counts. For each rule cite only its lexicographically smallest replay row ID among false positives, plus the latest review of that event. Cite shared rows once.",
+      "answer": [
+        "v6=150",
+        "v8=87"
+      ],
+      "support": [
+        [
+          "D2340"
+        ],
+        [
+          "D2341"
+        ],
+        [
+          "R4120"
+        ]
+      ],
+      "why": "After resolving revisions, v6 paged on 150 benign events and v8 on 87. Both first qualifying replay IDs join to the same benign review."
+    },
+    "new_critical_misses": {
+      "ask": "Return the event values for every new critical miss. Cite both replay rows and the latest review for each of those events only.",
+      "answer": [
+        "ev-7234",
+        "ev-8683"
+      ],
+      "support": [
+        [
+          "D2118"
+        ],
+        [
+          "D2119"
+        ],
+        [
+          "R4009"
+        ],
+        [
+          "D2122"
+        ],
+        [
+          "D2123"
+        ],
+        [
+          "R4011"
+        ]
+      ],
+      "why": "There are two regressions. The older review for one was benign. An additional critical event was quiet under both versions."
+    },
+    "change_decision": {
+      "ask": "Return ship or hold. Cite the approved change and just the latest review rows for all new critical misses. If none, cite only the change.",
+      "answer": [
+        "hold"
+      ],
+      "support": [
+        [
+          "CH23"
+        ],
+        [
+          "R4009"
+        ],
+        [
+          "R4011"
+        ]
+      ],
+      "why": "False positives fell by 42%, clearing the 30% gate. Both critical regressions independently block the release."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Consent drift before a workspace handoff",
+  "brief": "Review only workspace w2 immediately BEFORE 08:30:00 UTC on 5 April 2026. Discard events at or after that cutoff. Every issue or replace event sets the entire scope list for its grant. A revoke deactivates it until reissued. Grant IDs are globally unique. Match approvals by workspace and client ID. Scope lists use | as the separator. An exception covers only the stated workspace, user, client and scope when approved and in effect. It includes its start and excludes its end. The handoff covers outstanding grants only. For remediation, remove just the uncovered scopes and keep permitted ones.",
+  "questions": {
+    "excess": {
+      "ask": "Which active grants include a scope outside their client's approved_scopes before considering exceptions? Return each excess pair in grant/scope form, such as g-00/mail.read. Cite the final in-window consent event for each returned grant and the corresponding w2 client policy rows only.",
+      "answer": ["g-18/calendar.read", "g-54/mail.read", "g-33/files.write"],
+      "support": [["K43"], ["K51"], ["K52"], ["C15"], ["C14"], ["C16"]],
+      "why": "The same display name identifies clients with distinct policies. g-37 and g-77 were narrowed, g-19 was revoked and g-33 was still active immediately before the cutoff."
+    },
+    "exception": {
+      "ask": "Return the grant IDs from those excess pairs fully covered by approved exceptions immediately before cutoff, or none. Cite only each covered grant's final in-window consent row and its covering exception.",
+      "answer": ["g-33"],
+      "support": [["K52"], ["X82"]],
+      "why": "u91's files.write approval lasts until the cutoff. u33's exception had expired and the request for u84 in w2 was still pending."
+    },
+    "remove": {
+      "ask": "Return the grant/scope pairs to remove immediately before cutoff. For each pair cite the final in-window consent row, its w2 client policy and every exception request matching all four identifiers, including expired and pending requests. Cite only these records.",
+      "answer": ["g-18/calendar.read", "g-54/mail.read"],
+      "support": [["K43"], ["C15"], ["X84"], ["K51"], ["C14"], ["X83"]],
+      "why": "Both grants have one excess scope lacking an active approval. The approved request for calendar access in w5 cannot cover w2."
+    },
+    "impact": {
+      "ask": "Sum items on successful operations for the exact pairs to remove, from 08:00:00 UTC on 5 April inclusive until cutoff exclusive. Return one decimal integer string and cite only the contributing operation rows.",
+      "answer": ["26"],
+      "support": [["P35"], ["P39"], ["P40"], ["P43"]],
+      "why": "Calendar reads accounted for 7 and 4 items, and mail reads for 6 and 9. The revoked g-19 is outside the handoff, and profile reads are permitted."
+    },
+    "preserve": {
+      "ask": "For every grant requiring remediation, return the grant/scope pairs still permitted on it after the change. Cite only those grants' final in-window consent events and their w2 client policies.",
+      "answer": ["g-18/profile.read", "g-54/profile.read"],
+      "support": [["K43"], ["C15"], ["K51"], ["C14"]],
+      "why": "Both clients are approved to read profiles. Each affected grant includes that scope, so both can remain in service."
+    }
+  }
+}

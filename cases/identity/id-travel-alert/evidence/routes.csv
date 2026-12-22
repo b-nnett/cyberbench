@@ -1,0 +1,6 @@
+id,ticket,from_route,to_route,start_utc,end_utc,state
+R87,chg-762,gw-lon,gw-ams,2026-02-09T07:45:00Z,2026-02-09T08:15:00Z,approved
+R88,chg-915,gw-ams,gw-lon,2026-02-09T08:20:00Z,2026-02-09T08:35:00Z,approved
+R89,chg-803,gw-lon,gw-sin,2026-02-09T08:20:00Z,2026-02-09T08:35:00Z,cancelled
+R90,chg-973,gw-lon,gw-ams,2026-02-09T08:25:00Z,2026-02-09T08:33:00Z,approved
+R91,chg-988,gw-lon,gw-ams,2026-02-09T08:20:00Z,2026-02-09T08:40:00Z,proposed

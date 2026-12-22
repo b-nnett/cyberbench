@@ -1,0 +1,7 @@
+id,tenant,partner,decision,cap_mib
+X47,org-12,zen,approved,100
+X22,org-28,sky,approved,109
+X54,org-15,zen,pending,128
+X24,org-15,alba,approved,105
+X83,org-19,sky,approved,160
+X85,org-28,zen,approved,125

@@ -1,0 +1,16 @@
+id,snapshot_id,completed_utc,status
+V01,LED-431,06:27,pass
+V02,DOC-431,06:31,pass
+V03,LED-432,06:54,pass
+V04,DOC-432,06:56,fail
+V05,LED-433,07:10,pass
+V06,DOC-433,07:13,pass
+V07,LED-434,07:16,pass
+V08,DOC-432,07:45,pass
+V09,DOC-433,07:38,fail
+V10,DOC-434,07:23,pass
+V11,LED-435,07:26,pass
+V12,DOC-435,07:27,pass
+V13,LED-436,07:30,pass
+V14,DOC-436,07:32,pass
+V15,DOC-433,07:48,pass

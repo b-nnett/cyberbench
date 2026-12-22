@@ -1,0 +1,134 @@
+{
+  "title": "Containment handoff across a desk swap",
+  "brief": "Build a containment handoff for batch BR-6 using only information available by 10:30:00 UTC on 2026-05-14. Times in all files are UTC on that date. Include detections in that batch with verdict confirmed and execution observed, occurring from 09:00:00 through 10:30:00 inclusive and received by the cutoff. Resolve desk names to physical assets at occurrence time. Assignments and drill windows include their start and exclude their end. Exempt a detection only if its asset, batch and occurrence time match an approved drill. All other qualifying detections place the asset in scope.\n\nUse the applied control with the latest action_time for each device. Exclude controls received after the cutoff. An isolate action sets it to isolated and a release sets it to connected. Each in-scope asset has a recorded applied control. Leave isolated assets alone. For connected assets, isolate standard devices centrally and page the listed response team of a continuity device for supervised containment. Desk swaps do not change a device's class or team.",
+  "questions": {
+    "detections": {
+      "ask": "Which event_id values meet the initial detection criteria before checking drills? Cite only the qualifying detection rows.",
+      "answer": [
+        "EV-202",
+        "EV-203",
+        "EV-204",
+        "EV-205",
+        "EV-207"
+      ],
+      "support": [
+        [
+          "D02"
+        ],
+        [
+          "D03"
+        ],
+        [
+          "D04"
+        ],
+        [
+          "D05"
+        ],
+        [
+          "D07"
+        ]
+      ],
+      "why": "These five events meet the batch, outcome and both clock checks. EV-209 occurred before handoff but was received too late."
+    },
+    "exemptions": {
+      "ask": "Which qualifying event_id values belong to approved drills? Cite only each exempt detection, its assignment at the time of occurrence and its covering drill.",
+      "answer": [
+        "EV-202"
+      ],
+      "support": [
+        [
+          "D02"
+        ],
+        [
+          "M1"
+        ],
+        [
+          "X2"
+        ]
+      ],
+      "why": "The rehearsal for WS-44 covers EV-202. The rehearsal for WS-71 ends at the instant EV-203 occurs and the one for CT-29 is pending."
+    },
+    "scope": {
+      "ask": "Which asset_id values are in scope after drill exclusions? Cite each included detection and its matching assignment row only.",
+      "answer": [
+        "WS-71",
+        "WS-19",
+        "CT-29",
+        "WS-27"
+      ],
+      "support": [
+        [
+          "D03"
+        ],
+        [
+          "M3"
+        ],
+        [
+          "D04"
+        ],
+        [
+          "M4"
+        ],
+        [
+          "D05"
+        ],
+        [
+          "M6"
+        ],
+        [
+          "D07"
+        ],
+        [
+          "M5"
+        ]
+      ],
+      "why": "Two events on desk-31 straddle the swap. The earlier event belongs to WS-71 and the event at 09:15:00 belongs to WS-19. Two other desks add CT-29 and WS-27."
+    },
+    "held": {
+      "ask": "Which in-scope asset_id values were already isolated at handoff? Cite only the latest effective control row for each returned asset.",
+      "answer": [
+        "WS-19",
+        "WS-27"
+      ],
+      "support": [
+        [
+          "A02"
+        ],
+        [
+          "A09"
+        ]
+      ],
+      "why": "WS-19 has only a queued release after isolation. The release for WS-27 only became known after the cutoff."
+    },
+    "central_queue": {
+      "ask": "Which asset_id values should go to the central isolation queue? For each returned device cite only its assignment at detection time and its latest effective control.",
+      "answer": [
+        "WS-71"
+      ],
+      "support": [
+        [
+          "M3"
+        ],
+        [
+          "A06"
+        ]
+      ],
+      "why": "WS-71 was released. Its later isolation failed and the delayed acknowledgement of a prior isolation does not supersede the release."
+    },
+    "page": {
+      "ask": "Which response_team values need a supervised containment page? For each device that requires a page cite only its assignment at detection time and its latest effective control.",
+      "answer": [
+        "line-ops"
+      ],
+      "support": [
+        [
+          "M6"
+        ],
+        [
+          "A10"
+        ]
+      ],
+      "why": "CT-29 is a connected continuity device. Its failed isolation has no effect and its successful isolation occurs after handoff."
+    }
+  }
+}

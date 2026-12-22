@@ -1,0 +1,8 @@
+{"id":"U01","recorded":"08:34+02:00","tenant":"production","component":"ledger","classification":"normal","result":"committed"}
+{"id":"U02","recorded":"06:25+00:00","tenant":"test","component":"documents","classification":"bad_mapping","result":"committed"}
+{"id":"U03","recorded":"03:14-04:00","tenant":"production","component":"documents","classification":"bad_mapping","result":"committed"}
+{"id":"U04","recorded":"07:06+00:00","tenant":"production","component":"ledger","classification":"bad_mapping","result":"rejected"}
+{"id":"U05","recorded":"09:12+02:00","tenant":"production","component":"ledger","classification":"bad_mapping","result":"committed"}
+{"id":"U06","recorded":"07:16+00:00","tenant":"production","component":"ledger","classification":"bad_mapping","result":"committed"}
+{"id":"U07","recorded":"07:18+00:00","tenant":"production","component":"documents","classification":"normal","result":"committed"}
+{"id":"U08","recorded":"08:59+02:00","tenant":"production","component":"ledger","classification":"normal","result":"committed"}

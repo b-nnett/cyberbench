@@ -1,0 +1,147 @@
+{
+  "title": "Scope a misdirected partner mailing",
+  "brief": "A routing change may have sent report links to the wrong partners. Prepare the 11:00 UTC handoff for batch PX-77 on 2026-05-19. All times are UTC on that date. Use events through 11:00 inclusive. Classify each delivery by its status at delivery even if approval later changes. Each message has a unique link. Include only private reports successfully delivered to unauthorized recipients. Authorization is evaluated at successful delivery. It requires an active approval for the exact mailbox domain and report region covering that minute. Windows include their start and exclude their end. The approvals register is complete.\n\nFor an unauthorized delivery, a confirmed disclosure requires a successful human download after delivery and before link expiry or successful revocation, whichever comes first. Exclude scanner activity and previews. Links remain usable until expiry or successful revocation, even after a download. The operations team must revoke every still-usable unauthorized link. Segment IDs in exports are separated by a vertical bar. Segments contain disjoint sets of customers, and the same segment always represents the same set. Count people only once across all confirmed disclosures. Internal policy requires a privacy review within 90 minutes of the earliest confirmed disclosure if more than 500 distinct customers are affected.",
+  "questions": {
+    "misrouted": {
+      "ask": "Which link_id values were unauthorized deliveries in scope? Cite only the mailing row and the successful delivery row for each included link. Omit approval rows.",
+      "answer": [
+        "L-501",
+        "L-502",
+        "L-503",
+        "L-504",
+        "L-510",
+        "L-512"
+      ],
+      "support": [
+        [
+          "M08"
+        ],
+        [
+          "D03"
+        ],
+        [
+          "M02"
+        ],
+        [
+          "D05"
+        ],
+        [
+          "M14"
+        ],
+        [
+          "D11"
+        ],
+        [
+          "M05"
+        ],
+        [
+          "D13"
+        ],
+        [
+          "M10"
+        ],
+        [
+          "D14"
+        ],
+        [
+          "M11"
+        ],
+        [
+          "D18"
+        ]
+      ],
+      "why": "At the times of delivery, relay.test can receive west reports only. Its east approval starts at 11:00. courier.test has east approval ending at 10:15, so delivery at the boundary falls outside it. Its west approval is suspended. The hub.test central approval is pending."
+    },
+    "confirmed": {
+      "ask": "Which in-scope link_id values have confirmed disclosure? Cite only the first qualifying download event for each returned link.",
+      "answer": [
+        "L-501",
+        "L-502",
+        "L-503"
+      ],
+      "support": [
+        [
+          "E09"
+        ],
+        [
+          "E10"
+        ],
+        [
+          "E12"
+        ]
+      ],
+      "why": "Three links have successful human downloads within the window. Duplicate downloads of L-501 do not add another link."
+    },
+    "affected_customers": {
+      "ask": "Report the distinct customer count for confirmed disclosures as a decimal integer string. Cite only one export row per distinct disclosed export and one segment row per distinct included segment.",
+      "answer": [
+        "562"
+      ],
+      "support": [
+        [
+          "R2"
+        ],
+        [
+          "R4"
+        ],
+        [
+          "S3"
+        ],
+        [
+          "S2"
+        ],
+        [
+          "S5"
+        ]
+      ],
+      "why": "EX-18 was disclosed through two links. EX-19 overlaps it on SG-42. The union contains SG-41, SG-42 and SG-43, accounting for 218 + 186 + 158 customers."
+    },
+    "revoke_now": {
+      "ask": "Which in-scope link_id values require revocation at 11:00? Cite only their mailing rows and all revoke events for those links through the cutoff, even if a revocation attempt failed.",
+      "answer": [
+        "L-502",
+        "L-504",
+        "L-512"
+      ],
+      "support": [
+        [
+          "M02"
+        ],
+        [
+          "M05"
+        ],
+        [
+          "M11"
+        ],
+        [
+          "E18"
+        ],
+        [
+          "E21"
+        ]
+      ],
+      "why": "L-502 has a failed revocation. L-504 is pending at the cutoff, and L-512 has no revocation. L-503 expired. L-501 and L-510 were successfully revoked."
+    },
+    "deadline_utc": {
+      "ask": "Report the latest time to initiate the required privacy review in 24-hour HH:MM UTC, or none if no review is required. For a required review, cite only the first confirmed download event across all affected links and the distinct included segment rows.",
+      "answer": [
+        "11:48"
+      ],
+      "support": [
+        [
+          "E09"
+        ],
+        [
+          "S3"
+        ],
+        [
+          "S2"
+        ],
+        [
+          "S5"
+        ]
+      ],
+      "why": "The confirmed total of 562 exceeds 500. The earliest qualifying human download was at 10:18, setting an 11:48 deadline."
+    }
+  }
+}

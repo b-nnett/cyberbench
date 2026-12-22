@@ -1,0 +1,9 @@
+id,desk,asset_id,start,end,class,response_team
+M1,desk-26,WS-44,00:00:00,11:00:00,standard,client-ops
+M2,desk-26,WS-88,11:00:00,19:00:00,standard,client-ops
+M3,desk-31,WS-71,07:30:00,09:15:00,standard,client-ops
+M4,desk-31,WS-19,09:15:00,17:30:00,standard,client-ops
+M5,desk-45,WS-27,08:00:00,18:00:00,standard,client-ops
+M6,desk-50,CT-29,07:00:00,15:00:00,continuity,line-ops
+M7,desk-52,CT-17,07:00:00,15:00:00,continuity,dock-ops
+M8,desk-59,WS-36,09:00:00,18:00:00,standard,client-ops

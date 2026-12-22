@@ -1,0 +1,5 @@
+id,notice_id,source,destination,start_utc,finish_utc,payload_bytes
+N1,AL-35,arc-08,vault-west,00:40,00:56,9663676416
+N2,AL-36,arc-07,vault-east,01:00,01:23,10737418240
+N3,AL-37,arc-07,vault-west,01:00,01:23,11811160064
+N4,AL-38,arc-07,vault-west,01:30,01:55,12884901888

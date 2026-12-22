@@ -1,0 +1,9 @@
+id,bucket,key,object_id,classification
+inv-01,ops-archive,daily-old/report.csv,obj-17,restricted
+inv-02,ops-sandbox,daily/report.csv,obj-19,restricted
+inv-03,ops-archive,daily/report.csv,obj-21,restricted
+inv-04,ops-archive,daily/readme.txt,obj-24,public
+inv-05,ops-archive,daily/delta.csv,obj-26,restricted
+inv-06,ops-archive,daily/metadata.json,obj-28,internal
+inv-07,ops-archive,monthly/summary.csv,obj-30,restricted
+inv-08,ops-archive,daily/region/batch.csv,obj-32,restricted

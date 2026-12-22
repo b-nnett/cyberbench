@@ -1,0 +1,7 @@
+id,approval_id,source,destination,dataset,window_start_utc,window_end_utc,status,limit_bytes
+P1,AC-85,arc-07,vault-east,orders,01:00,02:00,active,17179869184
+P2,AC-87,arc-07,vault-west,orders,00:00,01:15,active,4294967296
+P3,AC-89,arc-07,vault-west,orders,01:00,02:00,pending,6442450944
+P4,AC-88,arc-07,vault-west,orders,01:00,01:30,active,8589934592
+P5,AC-90,arc-07,vault-west,billing,01:00,02:00,active,17179869184
+P6,AC-84,arc-08,vault-west,orders,00:30,01:30,active,17179869184

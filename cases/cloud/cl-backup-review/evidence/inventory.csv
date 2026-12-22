@@ -1,0 +1,10 @@
+id,database,region,environment,tier
+i01,db-201,east,production,standard
+i02,db-204,east,production,standard
+i03,db-205,east,production,critical
+i04,db-206,west,production,critical
+i05,db-209,east,production,standard
+i06,db-210,east,staging,standard
+i07,db-213,east,production,critical
+i08,db-217,east,production,critical
+i09,db-218,east,production,standard

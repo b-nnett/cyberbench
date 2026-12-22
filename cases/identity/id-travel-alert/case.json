@@ -1,0 +1,36 @@
+{
+  "title": "Two countries on the orders dashboard",
+  "brief": "The travel detector flagged user u72 on 9 February 2026. Triage only successful orders sign-ins from 08:20 UTC inclusive to 08:30 UTC exclusive. Geo labels describe the observed IP. Our gateway can move an existing connection to a different exit. Close the alert only when both sign-ins use the same device currently managed for the user, both have passing gateway records matching the auth ID, device and observed IP on the same connection, and an approved change covers the directed route transition at the second sign-in. Otherwise escalate. A route change includes its start and excludes its end.",
+  "questions": {
+    "signins": {
+      "ask": "Which sign-ins form the pair? Return their auth IDs (the id column of signins.csv). Cite just those sign-in rows.",
+      "answer": ["A503", "A507"],
+      "support": [["A503"], ["A507"]],
+      "why": "The only successful orders sign-ins for u72 inside the window are the GB and NL observations. The SG sign-in was denied."
+    },
+    "connection": {
+      "ask": "Return the shared gateway connection value, or none if the pair lacks a matching connection. Cite the two sign-ins and the two gateway records for their auth IDs.",
+      "answer": ["c862"],
+      "support": [["A503"], ["A507"], ["G309"], ["G313"]],
+      "why": "The observed addresses on both sign-ins agree with the passing exits recorded for device d54 on connection c862."
+    },
+    "device": {
+      "ask": "Return the device ID common to both sign-ins if it is currently managed for u72, otherwise none. Cite both sign-ins and only the current registry record for the shared device.",
+      "answer": ["d54"],
+      "support": [["A503"], ["A507"], ["D064"]],
+      "why": "The current assignment of d54 is managed for u72. The other assignment of d54 was retired."
+    },
+    "change": {
+      "ask": "Return the approved ticket covering the ordered transition, or none. Cite the two passing gateway rows for the pair, the second sign-in and the applicable change row if present.",
+      "answer": ["chg-973"],
+      "support": [["G309"], ["G313"], ["A507"], ["R90"]],
+      "why": "The connection moved from gw-lon to gw-ams by 08:29:12 UTC, inside the approved chg-973 window. The reverse transition uses a different ticket."
+    },
+    "disposition": {
+      "ask": "Return close or escalate under the travel policy. Cite both sign-ins, their gateway records, the current device assignment and the matching approved route change if present.",
+      "answer": ["close"],
+      "support": [["A503"], ["A507"], ["G309"], ["G313"], ["D064"], ["R90"]],
+      "why": "The stable managed device and connection plus the approved route change explain the alert. No interruption to the user is warranted for this pair."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Triage a guest-sharing alert in the design workspace",
+  "brief": "A collaboration service reported guest activity against project px-8. Review only restricted documents in that project during the minute from 11:00:00 inclusive to 11:01:00 exclusive UTC on 2026-06-09. All times refer to the same day. Grant, membership and approval intervals include the start and exclude the end. Each is stable throughout the review minute. Only issued grants confer access. A direct grant applies to its named user. A group grant applies to all current members listed in memberships.csv. The directory determines which users are guests. A guest grant is authorized only by an approved exception matching user, document, exact role and review time. A successful preview requires an authorized view or edit role. A successful edit requires an authorized edit role. Only successful previews and edits count as content activity. The team escalates any guest content activity without a corresponding authorized grant to incident review. If there is no such activity but any current guest grant lacks approval, send the case to access review. Otherwise record a routine closure.",
+  "questions": {
+    "documents": {
+      "ask": "List the document IDs in scope. Cite only their register rows.",
+      "answer": ["doc-29", "doc-47"],
+      "support": [["r-02"], ["r-04"]],
+      "why": "These two documents are restricted and belong to px-8. The document in px-9 and the other sensitivity levels are outside the review."
+    },
+    "guest_access": {
+      "ask": "List each active in-scope guest entitlement as user/document/role, using the exact field values. Cite only the corresponding issued grants and guest directory entries, together with the active membership row for any entitlement inherited through a group. If none, use none and cite the in-scope register rows.",
+      "answer": ["u-13/doc-29/view", "u-14/doc-47/view"],
+      "support": [["g-71"], ["d-13"], ["g-75"], ["d-14"], ["m-31"]],
+      "why": "The direct grant to u-13 remains active. The group grant to team-5 reaches guest u-14. Guest u-16 has left that team, and the edit grant to u-15 expired exactly at 11:00."
+    },
+    "approvals": {
+      "ask": "List the exception IDs authorizing active in-scope guest entitlements. Cite only the matching approval records. If none, use none and cite the in-scope register rows.",
+      "answer": ["ex-12", "ex-17"],
+      "support": [["a-02"], ["a-07"]],
+      "why": "The two current view exceptions cover the active guests on the correct documents. A pending edit request and an expired approval have no effect."
+    },
+    "confirmed_activity": {
+      "ask": "Give the event IDs of all guest content activity in scope during the review minute. Cite only those activity rows and the relevant guest directory rows. If none, use none and cite the in-scope register rows.",
+      "answer": ["ev-207", "ev-212"],
+      "support": [["log-07"], ["log-12"], ["d-13"], ["d-14"]],
+      "why": "Two successful guest previews meet the criteria. The denied edits, a staff preview, a metadata lookup and activity outside the time or document scope do not count."
+    },
+    "disposition": {
+      "ask": "Give exactly one disposition from incident-review, access-review or routine-close. For incident review cite only the unauthorized guest content activity rows. For access review cite only the unapproved grant rows. For routine closure cite only the matching approvals and in-scope guest content activity rows, or just the in-scope register rows if both sets are empty.",
+      "answer": ["routine-close"],
+      "support": [["a-02"], ["a-07"], ["log-07"], ["log-12"]],
+      "why": "Both guests have current exceptions for their view roles. Their previews are authorized. The failed attempts changed no content and no active guest entitlement needs removal under the stated policy."
+    }
+  }
+}

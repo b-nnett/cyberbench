@@ -1,0 +1,6 @@
+id,device,assigned_user,management,status
+D061,d51,u72,managed,current
+D062,d54,u63,managed,retired
+D063,d16,u19,managed,current
+D064,d54,u72,managed,current
+D065,d55,u72,personal,current

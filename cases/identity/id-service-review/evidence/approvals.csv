@@ -1,0 +1,12 @@
+id,job,scope,role,from_utc,until_utc,approval
+T41,nightly-close,ledger-prod,entry.read,2026-01-01T00:00:00Z,2027-01-01T00:00:00Z,approved
+T42,nightly-close,ledger-prod,job.start,2026-01-01T00:00:00Z,2027-01-01T00:00:00Z,approved
+T43,nightly-close,ledger-prod,receipt.write,2026-01-01T00:00:00Z,2027-01-01T00:00:00Z,approved
+T44,nightly-close,ledger-prod,summary.publish,2026-05-08T10:00:00Z,2026-05-08T14:00:00Z,approved
+T45,nightly-close,ledger-prod,snapshot.copy,2026-05-07T12:00:00Z,2026-05-08T12:00:00Z,approved
+T46,weekly-close,ledger-prod,job.cancel,2026-05-01T00:00:00Z,2026-06-01T00:00:00Z,approved
+T47,nightly-close,ledger-stage,policy.edit,2026-05-01T00:00:00Z,2026-06-01T00:00:00Z,approved
+T48,nightly-close,ledger-prod,metrics.read,2026-05-08T12:00:00Z,2026-08-01T00:00:00Z,approved
+T49,nightly-close,ledger-prod,job.cancel,2026-05-07T12:00:00Z,2026-05-10T12:00:00Z,requested
+T50,nightly-close,ledger-prod,policy.edit,2026-05-08T16:00:00Z,2026-05-08T17:00:00Z,approved
+T51,nightly-close,ledger-prod,owner.assign,2026-05-08T10:00:00Z,2026-05-08T12:00:00Z,approved

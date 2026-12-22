@@ -1,0 +1,6 @@
+id,batch,asset_id,start,end,status
+X1,BR-6,WS-71,09:00:00,09:14:58,approved
+X2,BR-6,WS-44,09:01:00,09:10:00,approved
+X3,BR-6,CT-29,09:15:00,09:45:00,pending
+X4,BR-9,WS-27,09:00:00,11:00:00,approved
+X5,BR-6,WS-19,08:00:00,09:15:00,approved

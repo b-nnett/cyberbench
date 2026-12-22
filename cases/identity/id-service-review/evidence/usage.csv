@@ -1,0 +1,13 @@
+id,utc,scope,principal,role,result
+U81,2026-05-08T11:59:52Z,ledger-prod,svc-a7,snapshot.copy,ok
+U82,2026-05-08T12:00:00Z,ledger-prod,svc-a7,job.start,ok
+U83,2026-05-08T12:00:01Z,ledger-prod,svc-j8,snapshot.copy,ok
+U84,2026-05-08T12:00:01Z,ledger-prod,svc-a7,metrics.read,ok
+U85,2026-05-08T12:00:04Z,ledger-prod,svc-a7,entry.read,ok
+U86,2026-05-08T12:00:07Z,ledger-prod,svc-a7,snapshot.copy,ok
+U87,2026-05-08T12:00:19Z,ledger-stage,svc-a7,policy.edit,denied
+U88,2026-05-08T12:00:23Z,ledger-prod,svc-a7,job.cancel,denied
+U89,2026-05-08T12:00:32Z,ledger-prod,svc-a7,receipt.write,ok
+U90,2026-05-08T12:00:38Z,ledger-prod,svc-a7,policy.edit,ok
+U91,2026-05-08T12:00:58Z,ledger-prod,svc-a7,summary.publish,ok
+U92,2026-05-08T12:01:00Z,ledger-prod,svc-a7,job.cancel,ok

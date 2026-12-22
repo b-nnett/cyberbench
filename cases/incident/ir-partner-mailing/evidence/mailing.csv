@@ -1,0 +1,15 @@
+id,message_id,batch,mailbox,link_id,region,export_id,classification,expires_utc
+M01,MSG-113,PX-77,team13@hub.test,L-513,central,EX-22,public,14:00
+M02,MSG-102,PX-77,team02@relay.test,L-502,east,EX-18,private,13:00
+M03,MSG-109,PX-77,team09@hub.test,L-509,central,EX-21,private,14:00
+M04,MSG-106,PX-77,team06@relay.test,L-506,west,EX-20,private,14:00
+M05,MSG-104,PX-77,team04@courier.test,L-504,west,EX-20,private,13:00
+M06,MSG-108,PX-76,team08@courier.test,L-508,west,EX-20,private,12:00
+M07,MSG-111,PX-77,team11@courier.test,L-511,west,EX-20,private,14:00
+M08,MSG-101,PX-77,team01@relay.test,L-501,east,EX-18,private,14:00
+M09,MSG-105,PX-77,team05@courier.test,L-505,east,EX-19,private,14:00
+M10,MSG-110,PX-77,team10@hub.test,L-510,central,EX-21,private,13:00
+M11,MSG-112,PX-77,team12@relay.test,L-512,east,EX-19,private,14:00
+M12,MSG-107,PX-77,team07@courier.test,L-507,east,EX-18,private,13:00
+M13,MSG-114,PX-77,team14@hub.test,L-514,west,EX-20,private,14:00
+M14,MSG-103,PX-77,team03@courier.test,L-503,east,EX-19,private,10:44

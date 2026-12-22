@@ -1,0 +1,14 @@
+id,utc,grant,scope,result,items
+P32,2026-04-05T07:56:14Z,g-37,mail.read,ok,25
+P33,2026-04-05T08:03:19Z,g-18,profile.read,ok,1
+P34,2026-04-05T08:04:12Z,g-77,files.write,ok,4
+P35,2026-04-05T08:09:37Z,g-18,calendar.read,ok,7
+P36,2026-04-05T08:10:55Z,g-52,calendar.read,ok,15
+P37,2026-04-05T08:17:45Z,g-54,mail.read,denied,0
+P38,2026-04-05T08:19:55Z,g-33,files.write,ok,1
+P39,2026-04-05T08:20:17Z,g-54,mail.read,ok,6
+P40,2026-04-05T08:23:31Z,g-54,mail.read,ok,9
+P41,2026-04-05T08:24:22Z,g-18,calendar.read,denied,0
+P42,2026-04-05T08:27:48Z,g-19,calendar.read,ok,8
+P43,2026-04-05T08:28:27Z,g-18,calendar.read,ok,4
+P44,2026-04-05T08:32:07Z,g-54,mail.read,ok,10

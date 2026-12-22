@@ -1,0 +1,12 @@
+{"id":"T01","run_id":"CP-904","attempt_id":"AT-71","part":"01","sent_bytes":2147483648,"result":"stored","finish_utc":"01:04"}
+{"id":"T02","run_id":"CP-902","attempt_id":"AT-72","part":"01","sent_bytes":2147483648,"result":"stored","finish_utc":"01:05"}
+{"id":"T03","run_id":"CP-904","attempt_id":"AT-73","part":"02","sent_bytes":2147483648,"result":"rolled_back","finish_utc":"01:07"}
+{"id":"T04","run_id":"CP-905","attempt_id":"AT-74","part":"02","sent_bytes":2147483648,"result":"stored","finish_utc":"01:07"}
+{"id":"T05","run_id":"CP-902","attempt_id":"AT-75","part":"02","sent_bytes":8589934592,"result":"stored","finish_utc":"01:23"}
+{"id":"T06","run_id":"CP-904","attempt_id":"AT-77","part":"02","sent_bytes":2147483648,"result":"stored","finish_utc":"01:11"}
+{"id":"T07","run_id":"CP-905","attempt_id":"AT-78","part":"01","sent_bytes":1073741824,"result":"stored","finish_utc":"01:12"}
+{"id":"T08","run_id":"CP-904","attempt_id":"AT-76","part":"03","sent_bytes":2147483648,"result":"rolled_back","finish_utc":"01:10"}
+{"id":"T09","run_id":"CP-904","attempt_id":"AT-79","part":"03","sent_bytes":2147483648,"result":"stored","finish_utc":"01:18"}
+{"id":"T10","run_id":"CP-905","attempt_id":"AT-80","part":"03","sent_bytes":1073741824,"result":"rolled_back","finish_utc":"01:22"}
+{"id":"T11","run_id":"CP-905","attempt_id":"AT-81","part":"03","sent_bytes":1073741824,"result":"stored","finish_utc":"01:29"}
+{"id":"T12","run_id":"CP-904","attempt_id":"AT-82","part":"04","sent_bytes":1073741824,"result":"stored","finish_utc":"01:23"}

@@ -1,0 +1,42 @@
+{
+  "title": "Access recertification after a ledger cutover",
+  "brief": "Review the nightly-close workload in ledger-prod at exactly 12:00:00 UTC on 8 May 2026. All validity windows include from_utc and exclude until_utc. Start at the current workload principal and traverse enabled, in-window memberships from member to group, including nested groups. A live binding gives its subject and every transitive member that role in the named scope. Only approved, in-window requests for the exact job and scope authorize a role. Your change plan may remove only membership rows whose member is the workload principal or binding rows whose subject is that principal. Preserve every authorized role it currently has, including temporary approvals, and remove every unapproved role. Assess the first minute of usage before any proposed changes take effect.",
+  "questions": {
+    "principal": {
+      "ask": "Return the workload principal value at review time. Cite just the matching current workload row.",
+      "answer": ["svc-a7"],
+      "support": [["W13"]],
+      "why": "The production cutover took effect on 7 May. svc-j8 is the former principal, and svc-p4 belongs to staging."
+    },
+    "groups": {
+      "ask": "Return all reachable group names at review time. Cite all active membership edges traversed from the principal, including every edge on alternate paths to the same group. Cite membership rows only.",
+      "answer": ["grp-recon", "grp-readers", "grp-batch", "grp-ops", "grp-response", "grp-support", "grp-pilot", "grp-publish", "grp-monitor"],
+      "support": [["M201"], ["M202"], ["M203"], ["M204"], ["M205"], ["M206"], ["M207"], ["M208"], ["M209"], ["M219"]],
+      "why": "Both ops and pilot lead to response, which includes support. The admin membership just ended, monitoring just began and neither storage path is active."
+    },
+    "unapproved": {
+      "ask": "Which effective roles lack current approval? Return the role names. Cite only the live in-scope bindings granting those roles and all approval records for those roles with the exact job and scope, even if expired, pending or future.",
+      "answer": ["snapshot.copy", "job.cancel", "policy.edit"],
+      "support": [["B33"], ["B34"], ["B38"], ["T45"], ["T49"], ["T50"]],
+      "why": "The copy exception expired at noon. Cancel is still awaiting approval for this job, and policy editing is approved only from 16:00 UTC."
+    },
+    "observed": {
+      "ask": "Return the unapproved roles used successfully by that principal in the target scope from 12:00:00 inclusive to 12:01:00 exclusive. Cite only the corresponding successful usage records.",
+      "answer": ["snapshot.copy", "policy.edit"],
+      "support": [["U86"], ["U90"]],
+      "why": "The copy and edit actions succeeded. The in-window cancellation was denied, and the successful cancellation was outside the requested minute."
+    },
+    "change_plan": {
+      "ask": "Return the minimal set of membership and binding row IDs to remove under the change rules. Cite exactly the proposed rows themselves. The review is scoped to this principal and shared groups cannot be altered.",
+      "answer": ["M204", "M207", "B38"],
+      "support": [["M204"], ["M207"], ["B38"]],
+      "why": "Remove both independent routes through ops and pilot to response, then remove the direct edit binding. The separate batch path keeps the job runnable."
+    },
+    "continuity": {
+      "ask": "Which roles still work after the proposed removals? Return role names. Cite all remaining live in-scope bindings that grant those roles to this principal directly or indirectly, plus their current approval rows. Do not cite membership records.",
+      "answer": ["entry.read", "job.start", "receipt.write", "summary.publish", "metrics.read"],
+      "support": [["B31"], ["B32"], ["B39"], ["B35"], ["B41"], ["T41"], ["T42"], ["T43"], ["T44"], ["T48"]],
+      "why": "The job retains read, start, receipt, publishing and metrics rights. Although the ops binding no longer applies, the batch group still grants job.start."
+    }
+  }
+}

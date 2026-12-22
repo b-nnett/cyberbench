@@ -1,0 +1,16 @@
+id,stream,batch,closed_at,expected
+src-01,billing-prod,b40,15:00,61
+src-02,billing-prod,b41,15:05,72
+src-03,billing-stage,s01,15:05,29
+src-04,billing-prod,b42,15:10,35
+src-05,billing-prod,b43,15:15,0
+src-06,billing-prod,b44,15:20,108
+src-07,billing-prod,b45,15:25,87
+src-08,billing-prod,b46,15:30,51
+src-09,billing-metrics,m02,15:30,15
+src-10,billing-prod,b47,15:35,11
+src-11,billing-prod,b48,15:40,76
+src-12,billing-stage,s02,15:40,34
+src-13,billing-prod,b49,15:45,133
+src-14,billing-prod,b50,15:50,211
+src-15,billing-prod,b51,15:55,55
